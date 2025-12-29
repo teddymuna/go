@@ -9,6 +9,7 @@ import (
 	// "myproj/pkg/arithmetic"
 	// "myproj/pkg/conditions"
 	"myproj/pkg/functions"
+	"myproj/pkg/stringingo"
 	// "myproj/pkg/stats"
 	"myproj/pkg/arrandslice"
 	"myproj/pkg/structingo"
@@ -46,6 +47,10 @@ func main() {
 	//structingo.Printstruct()
 	structingo.Practicemer()
 	arrandslice.Basicarr()
+	arrandslice.Basicslice()
+	arrandslice.MoreSlice()
+	arrandslice.ExtraSlice()
+	stringingo.PracticeString()
 
 	fmt.Println("End of main.go")
 }

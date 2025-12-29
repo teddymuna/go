@@ -36,6 +36,8 @@ func Basicarr() {
 	fmt.Println(arr2)
 	// using elipsis to declare array
 	arr3 := [...]int{111, 222, 333, 444, 555}
+	//arr3[6] = 100 Not possible to extend array
+
 	fmt.Println("length of the array delcared using Elipsis: is", len(arr3), arr3)
 	// array is value type, not reference type
 	arr4 := arr3
@@ -46,12 +48,43 @@ func Basicarr() {
 	//arr4 := make([]int, 5)
 	copyarray()
 	passarrtofunction()
+	arrptr := [3]int{3,4,5} 
+	passArrayPtr(&arrptr)
+    fmt.Println("Final value", arrptr)
+
 
 }
-func copyarray() {
-	fmt.Println("copy array")
 
+func copyarray() {	
+	// requires that both arrays have the same length and type.
+	fmt.Println("copy array using pointer to the source array")
+	var source =[3]int{5,6,7}
+	
+	// Create a pointer to the source array 
+	var destination *[3]int = &source
+	fmt.Println("Source:", source)
+	source[0] = 55 
+	fmt.Println("Destination Array via pointer:", *destination, destination)
 }
 func passarrtofunction() {
 	fmt.Println("pass array to function")
+	arrPass :=[3] int{1,2,3} 
+	fmt.Println(calculateAverage(arrPass))
 }
+
+func calculateAverage(arr[3] int)int {
+	sum := 0
+	for _, value := range arr{
+		sum += value 
+	}
+	return sum/ len(arr)
+}
+
+func passArrayPtr(arrptr *[3]int) {
+	for i := range arrptr {
+		arrptr[i]++
+		fmt.Println("Pass using ptr: ", i)
+	}
+	fmt.Println(*arrptr)	
+}
+
