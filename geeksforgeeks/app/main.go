@@ -10,8 +10,10 @@ import (
 	// "myproj/pkg/conditions"
 	"myproj/pkg/functions"
 	"myproj/pkg/stringingo"
+
 	// "myproj/pkg/stats"
 	"myproj/pkg/arrandslice"
+	"myproj/pkg/pointergo"
 	"myproj/pkg/structingo"
 )
 
@@ -51,6 +53,7 @@ func main() {
 	arrandslice.MoreSlice()
 	arrandslice.ExtraSlice()
 	stringingo.PracticeString()
+	pointergo.PointerGo()
 
 	fmt.Println("End of main.go")
 }
